@@ -1,9 +1,9 @@
 const cacheName = "DefaultCompany-ghoulv2-1.0.1";
 const contentToCache = [
-    "Build/1.2.6.loader.js",
-    "Build/1.2.6.framework.js.unityweb",
-    "Build/1.2.6.data.unityweb",
-    "Build/1.2.6.wasm.unityweb",
+    "Build/1.2.7.loader.js",
+    "Build/1.2.7.framework.js.unityweb",
+    "Build/1.2.7.data.unityweb",
+    "Build/1.2.7.wasm.unityweb",
     "TemplateData/style.css"
 
 ];
