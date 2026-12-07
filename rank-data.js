@@ -12,6 +12,8 @@ const rankBoards = {
   "guild-levels": { title: "Guild Levels", score: "Total Member Levels", guild: true, art: ["guild-flag", "star"] },
   "guild-contribution": { title: "Guild Contribution", score: "Contribution", guild: true, art: ["guild-flag", "coin"] },
   contribution: { title: "Player Contribution", score: "Contribution", art: ["guild-flag"] },
+  "pvp-kills": { title: "PvP Kills", score: "Two-Hour Kills", art: ["thorn", "wand"] },
+  "gvg-kills": { title: "GvG Kills", score: "Lifetime Kills", guild: true, art: ["guild-flag", "thorn"] },
   "peak-damage": { title: "Peak Damage", score: "Highest Hit", art: ["flame-wand"] }
 };
 const rankNumber = new Intl.NumberFormat("en-US");

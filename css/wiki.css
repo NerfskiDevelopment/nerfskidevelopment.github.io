@@ -47,7 +47,7 @@
 .wiki-category:hover { background: #f5fbff; border-color: #185794; }
 .wiki-category strong { font-size: 18px; color: #132b46; }
 .wiki-category span { font-size: 14px; color: #526b82; }
-.wiki-layout img { object-fit: contain; image-rendering: pixelated; max-width: 100%; }
+.wiki-layout img { object-fit: contain; image-rendering: auto; max-width: 100%; }
 .wiki-breadcrumb { margin-bottom: 13px; font-size: 14px; overflow-wrap: anywhere; }
 .wiki-panel { padding: 24px 20px; background: #fbfefc; }
 .wiki-filters { display: flex; flex-wrap: wrap; gap: 12px 16px; margin: 20px 0 14px; padding: 16px 0; border-top: 1px solid #d5e4ee; border-bottom: 1px solid #d5e4ee; }
@@ -74,6 +74,11 @@
 .wiki-stats div { background: #edf6fd; padding: 13px; }
 .wiki-stats dt { font-size: 13px; color: #526b82; }
 .wiki-stats dd { margin: 4px 0 0; color: #000; font-weight: bold; }
+.wiki-item-link.wiki-armor-icon img { width: 88px; height: 66px; }
+.wiki-detail-heading.wiki-armor-icon > img { width: 144px; height: 136px; padding: 4px; }
+.wiki-size-comparison { margin: 1rem 0; }
+.wiki-size-comparison img { display: block; width: min(100%, 480px); height: auto; aspect-ratio: 2; background: #edf6fd; border-radius: 10px; }
+.wiki-size-comparison figcaption { margin-top: .5rem; }
 .wiki-equipped img { width: 192px; height: 192px; background: #edf6fd; border-radius: 10px; }
 .wiki-related, .wiki-search-list { padding: 0; margin: 0; list-style: none; }
 .wiki-related li, .wiki-search-list li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 0; border-top: 1px solid #dde9f3; }
