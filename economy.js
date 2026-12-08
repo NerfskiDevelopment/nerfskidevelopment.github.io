@@ -5,26 +5,15 @@
   const refresh = document.getElementById("refresh");
   const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
   const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
-  const shardPrices = new URLSearchParams(window.location.search).get("view") === "shard-prices";
-  const definitions = shardPrices ? [
-    { title: "Average shard sell price", keys: ["shardAveragePrice"], labels: ["Coins per shard"] }
-  ] : [
+  const definitions = [
     { title: "Peak concurrent players", keys: ["peakConcurrent"], labels: ["Players"] },
     { title: "Total money in game", keys: ["money"], labels: ["Coins"] },
+    { title: "Average shard sell price", keys: ["shardAveragePrice"], labels: ["Coins per shard"], description: "Daily average weighted by shards sold. Days without sales have no price." },
     { title: "New accounts per day", keys: ["newAccounts"], labels: ["Accounts"] },
     { title: "Daily active players", keys: ["dailyActive"], labels: ["Players"] },
     { title: "Money earned and spent", keys: ["moneyEarned", "moneySpent"], labels: ["Earned", "Spent"] },
     { title: "Average daily playtime", keys: ["averagePlaytimeMinutes"], labels: ["Minutes"] }
   ];
-  if (shardPrices) {
-    document.title = "Ghoul Valley | Shard Prices";
-    document.querySelector(".economy-intro h1").textContent = "Shard price history";
-    document.getElementById("economy-view-link").textContent = "Economy overview";
-    document.getElementById("economy-view-link").href = "./economy.html";
-    document.getElementById("economy-description").hidden = false;
-    document.getElementById("economy-description").textContent =
-      "Daily coins paid per shard, weighted by the number of shards sold. Days with no completed sales have no price.";
-  }
   const colors = ["#167bb5", "#b35326"];
   let data;
   let range = "30";
@@ -127,6 +116,7 @@
     for (const definition of definitions) {
       const card = text("section", "", "economy-card");
       card.append(text("h2", definition.title));
+      if (definition.description) card.append(text("p", definition.description));
       const latest = [...rows].reverse().find(row => definition.keys.some(key => valid(row[key])));
       const value = latest ? definition.keys.map((key, series) =>
         (definition.keys.length > 1 ? definition.labels[series] + " " : "") + format(latest[key])).join(" / ") : "No data";

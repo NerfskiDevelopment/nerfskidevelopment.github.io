@@ -15,7 +15,7 @@ let browseStatus = "";
 let selectedFilter = "all";
 const boardGroups = {
   levels: "players", coins: "players", shards: "players", fame: "players", pets: "pets", "pet-parties": "pets",
-  "pvp-kills": "activity", "gvg-kills": "guilds",
+  "pvp-kills": "activity", "all-time-pvp-kills": "activity", "gvg-kills": "guilds",
   "guild-levels": "guilds", "guild-contribution": "guilds", contribution: "players",
   "weekly-xp": "activity", "monster-hunters": "activity", "hours-online": "activity", "peak-damage": "activity"
 };
@@ -49,16 +49,17 @@ function nextWeeklyReset(now) {
 
 function updateCountdown() {
   const now = new Date();
-  const next = nextWeeklyReset(now);
-  const minutes = Math.ceil((next - now) / 60000);
-  const days = Math.floor(minutes / 1440);
-  const hours = Math.floor(minutes / 60) % 24;
-  const resetText = next.toLocaleString(undefined, {
-    weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short"
-  });
   for (const timer of document.querySelectorAll(".weekly-reset")) {
+    const isArena = timer.dataset.round === "arena";
+    const next = isArena ? new Date((Math.floor(now.getTime() / 7200000) + 1) * 7200000) : nextWeeklyReset(now);
+    const minutes = Math.ceil((next - now) / 60000);
+    const days = Math.floor(minutes / 1440);
+    const hours = Math.floor(minutes / 60) % 24;
+    const resetText = next.toLocaleString(undefined, {
+      weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short"
+    });
     timer.dateTime = next.toISOString();
-    timer.textContent = "Resets in " + days + "d " + hours + "h " + minutes % 60 + "m (" + resetText + ")";
+    timer.textContent = "Resets in " + (isArena ? "" : days + "d ") + hours + "h " + minutes % 60 + "m (" + resetText + ")";
   }
 }
 
@@ -160,9 +161,10 @@ function addBoard(container, boardId, headingText, rows, matchRanks) {
   }
 
   card.append(table);
-  if (boardId === "weekly-xp") {
+  if (boardId === "weekly-xp" || boardId === "pvp-kills") {
     const timer = document.createElement("time");
     timer.className = "weekly-reset";
+    if (boardId === "pvp-kills") timer.dataset.round = "arena";
     card.insertBefore(timer, table);
   }
   container.append(card);
