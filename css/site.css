@@ -117,8 +117,12 @@ body {
 .home-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: start;
   gap: 16px;
 }
+
+.home-grid > .home-card { grid-column: 1; }
+.home-grid > [aria-labelledby="preview-title"] { grid-column: -2 / -1; }
 
 .home-card {
   --card-padding: clamp(16px, 3vw, 24px);

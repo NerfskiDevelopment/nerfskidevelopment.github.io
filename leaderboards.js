@@ -14,8 +14,9 @@ let searchNumber = 0;
 let browseStatus = "";
 let selectedFilter = "all";
 const boardGroups = {
+  "wishing-well": "players",
   levels: "players", coins: "players", shards: "players", fame: "players", pets: "pets", "pet-parties": "pets",
-  "pvp-kills": "activity", "all-time-pvp-kills": "activity", "gvg-kills": "guilds",
+  "koth-wins": "activity", "pvp-kills": "activity", "all-time-pvp-kills": "activity", "gvg-kills": "guilds",
   "guild-levels": "guilds", "guild-contribution": "guilds", contribution: "players",
   "weekly-xp": "activity", "monster-hunters": "activity", "hours-online": "activity", "peak-damage": "activity"
 };

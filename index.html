@@ -4,10 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ghoul Valley | Official Website</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ghoul Valley">
+  <meta property="og:title" content="Ghoul Valley | Official Website">
+  <meta property="og:description" content="Play Ghoul Valley in your browser and explore the world with other players.">
+  <meta property="og:url" content="https://ghoulvalley.com/">
+  <meta property="og:image" content="https://ghoulvalley.com/images/Logo_Downsized.png">
+  <meta name="twitter:card" content="summary">
   <link href="./css/layout.css" rel="stylesheet">
   <link href="./css/text.css" rel="stylesheet">
   <link href="./css/forms.css" rel="stylesheet">
-  <link href="./css/site.css?v=home-cards" rel="stylesheet">
+  <link href="./css/site.css?v=home-columns" rel="stylesheet">
   <script src="./rank-data.js?v=7-boards" defer></script>
   <script src="./script.js?v=shared-game-version" defer></script>
 </head>
@@ -36,8 +43,43 @@
     <div class="home-grid">
       <section class="site-panel home-card" aria-labelledby="update-title">
         <h2 id="update-title">Latest Update</h2>
-        <time datetime="2026-11-13">December 4, 2026</time>
-        <h3>Update 1.2.6</h3>
+        <time datetime="2026-12-17">December 17, 2026</time>
+        <h3>Update 1.2.9</h3>
+        <h4>New content</h4>
+        <ul>
+          <li>Added King of the Hill (KOTH) and new leaderboards.</li>
+          <li>Donate coins to the Wishing Well. When players reach the goal together, everyone gets an XP boost.</li>
+          <li>Added 4 equipment sets, 17 weapons, 2 pet types, 1 general skill, and 1 shard type.</li>
+          <li>Snow mobs can drop an exclusive Christmas item. Once this event ends, the item will never return.</li>
+        </ul>
+        <h4>Combat and world</h4>
+        <ul>
+          <li>Nerfed the P90. Cowboy knockback no longer launches enemies into the air.</li>
+          <li>Reduced the Warrior hitbox in PvP and nerfed the Warrior’s Resolve skill.</li>
+          <li>Moonlight Crabs spawn more often, and orbs now fly in a wider circle.</li>
+          <li>Respawning restores full MP. Fixed a bug when removing HP points and fixed out-of-bounds spots.</li>
+        </ul>
+        <h4>Players and guilds</h4>
+        <ul>
+          <li>Added an Enemies List and loot protection for dropped coins.</li>
+          <li>Incoming guild requests now show more about the applicant, including a preview of their equipment.</li>
+          <li>You can now copy and paste in text boxes.</li>
+        </ul>
+        <h4>PayVault</h4>
+        <p>Added Guild Expansion, Emoji Pack, Coin Magnet, Bank Storage, and Username Customizer.</p>
+      </section>
+      <section class="site-panel home-card" aria-labelledby="preview-title">
+        <h2 id="preview-title">Leaderboards</h2>
+        <p id="preview-description">Loading rankings…</p>
+        <table class="preview-table" aria-describedby="preview-description">
+          <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Level</th></tr></thead>
+          <tbody id="preview-ranks"></tbody>
+        </table>
+        <a class="site-button" href="./leaderboards.html">View Leaderboards</a>
+      </section>
+      <section class="site-panel home-card" aria-labelledby="update-126">
+        <time datetime="2026-12-04">December 4, 2026</time>
+        <h3 id="update-126">Update 1.2.6</h3>
         <p>Fixed duplicate pet names</p>
         <p>Clicking "No" on a healer will not heal the player or pets</p>
         <p>Other guild mates no longer boost pets</p>
@@ -73,21 +115,12 @@
         <p>27 new weapons</p>
         <p>2 new pet types</p>
       </section>
-      <section class="site-panel home-card" aria-labelledby="update-title">
+      <section class="site-panel home-card" aria-labelledby="public-boards-title">
         <time datetime="2026-11-13">November 13, 2026</time>
-        <h3>Public leaderboards</h3>
+        <h3 id="public-boards-title">Public leaderboards</h3>
         <p>Browse Player Levels and Pet Levels. Search for a username to see their standings and nearby ranks.</p>
       </section>
 
-      <section class="site-panel home-card" aria-labelledby="preview-title">
-        <h2 id="preview-title">Leaderboards</h2>
-        <p id="preview-description">Loading rankings…</p>
-        <table class="preview-table" aria-describedby="preview-description">
-          <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Level</th></tr></thead>
-          <tbody id="preview-ranks"></tbody>
-        </table>
-        <a class="site-button" href="./leaderboards.html">View Leaderboards</a>
-      </section>
     </div>
   </main>
   <footer class="site-width site-footer">
